@@ -4,7 +4,7 @@
 
 `baton-cloudflare` is a connector for cloudflare built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the cloudflare API to sync data about users, roles, and account API tokens.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -20,13 +20,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_ACCOUNT_ID=accountID -e BATON_API_KEY=apiKey -e BATON_EMAIL_ID=emailId public.ecr.aws/conductorone/baton-cloudflare:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-cloudflare/cmd/baton-cloudflare@main
 
 BATON_ACCOUNT_ID=accountID BATON_API_KEY=apiKey BATON_EMAIL_ID=emailId

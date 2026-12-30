@@ -55,7 +55,7 @@ func invitationResource(member cloudflare.AccountMember) (*v2.Resource, error) {
 		member.ID,
 		userTraits,
 		rs.WithResourceProfile(profile),
-		rs.WithResourceStatus(v2.Status_RESOURCE_STATUS_ENABLED, status),
+		rs.WithResourceStatus(v2.Status_RESOURCE_STATUS_PENDING, status),
 	)
 	if err != nil {
 		return nil, err
